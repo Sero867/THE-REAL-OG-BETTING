@@ -1,0 +1,83 @@
+
+body { margin: 0; background: #000; font-family: 'Press Start 2P', cursive; color: #fff; overflow: hidden; display: flex; justify-content: center; height: 100vh; }
+#game-container { position: relative; width: 100%; max-width: 400px; height: 100%; }
+#bg-overlay { position: fixed; inset: 0; background: url('https://i.imgur.com/CXdiQ6W.png') center/cover; filter: brightness(0.15); z-index: -1; }
+.menu-screen, .game-view { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 10px; box-sizing: border-box; }
+.hidden { display: none !important; }
+
+/* YENI MENU STILLERI */
+.main-title { font-size: 24px; color: #ffeb3b; text-align: center; margin-top: 60px; line-height: 1.5; text-shadow: 4px 4px #b71c1c; }
+.main-buttons { display: flex; flex-direction: column; gap: 15px; margin-top: 50px; width: 80%; }
+.main-btn { background: #1a1a1a; border: 4px solid #fff; color: #fff; padding: 15px; font-family: 'Press Start 2P'; font-size: 10px; cursor: pointer; transition: 0.2s; }
+.main-btn:hover { background: #ffeb3b; color: #000; }
+.sub-title { font-size: 14px; color: #ffeb3b; margin-top: 40px; margin-bottom: 20px; }
+.scroll-box { background: rgba(0,0,0,0.8); border: 2px solid #fff; padding: 15px; width: 90%; height: 250px; overflow-y: auto; font-size: 8px; line-height: 1.8; margin-bottom: 20px; }
+.credits-main { margin-top: auto; margin-bottom: 20px; font-size: 8px; color: #666; }
+
+/* ESKİ STILLER KORUNDU */
+.game-title { font-size: 16px; color: #ffeb3b; text-shadow: 3px 3px #f44336; margin: 20px 0; }
+.game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.game-card-square { aspect-ratio: 1/1; background: #1a1a1a; border: 3px solid #fff; color: #fff; font-size: 8px; cursor: pointer; }
+.pixel-bubble { position: absolute; background: #fff; color: #000; padding: 8px; border: 3px solid #000; font-size: 7px; border-radius: 4px; z-index: 9999; box-shadow: 3px 3px 0 #000; text-align: center; width: 130px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+#bj-bubble { top: 110px; } 
+#rl-bubble { top: 30px; left: 85%; } 
+#horse-bubble { top: 110px; } 
+.head-bubble { top: -50px; width: 100px; }
+.bj-dealer-header, .rl-dealer-header, .horse-dealer-header { height: 120px; display: flex; justify-content: center; align-items: flex-end; width: 100%; position: relative; }
+.bj-dealer-giant { height: 130px; image-rendering: pixelated; }
+.rl-dealer-img { height: 110px; image-rendering: pixelated; }
+.horse-dealer-giant { height: 135px; image-rendering: pixelated; }
+.bj-table-vip { background: radial-gradient(circle, #0a5c3e 0%, #06402b 100%); border: 5px solid #5d4037; width: 100%; border-radius: 20px; padding: 10px; box-sizing: border-box; margin-top: 5px; }
+.bj-info-row { display: flex; justify-content: space-between; width: 100%; margin: 5px 0; }
+.cards-display { display: flex; justify-content: center; gap: -25px; min-height: 75px; }
+.card-flyer { width: 48px; height: 68px; perspective: 1000px; animation: dealAnim 0.6s forwards; }
+@keyframes dealAnim { from { transform: translateY(-80px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s; }
+.flipped { transform: rotateY(180deg); }
+.card-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 5px; border: 1px solid #000; background-size: cover; }
+.card-back { background-color: #900; border: 2px solid #fff; }
+.card-front { transform: rotateY(180deg); background-color: #fff; }
+.chip-container { display: flex; justify-content: center; gap: 8px; margin: 5px 0; }
+.chip { width: 38px; height: 38px; border-radius: 50%; border: 2px dashed #fff; cursor: pointer; color: #fff; font-size: 8px; font-family: 'Press Start 2P'; }
+.c-25 { background: #1b5e20; } .c-50 { background: #b71c1c; } .c-100 { background: #0d47a1; }
+.retro-btn { background: #333; border: 3px solid #666; color: #fff; padding: 10px; font-size: 8px; cursor: pointer; font-family: 'Press Start 2P'; }
+.full-width { width: 100%; }
+.pixel-box-small { border: 2px solid #fff; padding: 4px; background: #000; font-size: 7px; }
+.back-btn { position: absolute; top: 5px; left: 5px; background: #b71c1c; border: 2px solid #fff; padding: 4px; font-size: 6px; z-index: 100; color: #fff; }
+.rl-table-classic { background: #06402b; border: 4px solid #3d2500; width: 100%; border-radius: 15px; padding: 10px; box-sizing: border-box; }
+.arcade-betting-row { display: flex; gap: 8px; margin: 10px 0; }
+.arcade-btn { flex: 1; padding: 12px 0; font-size: 7px; color: #fff; border: none; cursor: pointer; font-family: 'Press Start 2P'; }
+.arcade-btn.red { background: #b71c1c; box-shadow: 0 5px #7f0000; }
+.arcade-btn.black { background: #222; box-shadow: 0 5px #000; }
+.arcade-btn.green { background: #2e7d32; box-shadow: 0 5px #1b5e20; }
+.arcade-btn.selected { outline: 3px solid #ffeb3b; transform: translateY(3px); }
+.rl-wheel-box { position: relative; width: 95px; height: 95px; border-radius: 50%; border: 4px solid #222; overflow: hidden; margin: 0 auto; }
+#roulette-wheel-img { width: 100%; height: 100%; }
+.spinning-fast { animation: fastSpin 0.1s infinite linear; }
+@keyframes fastSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#wheel-result-overlay { position: absolute; inset: 22%; display: flex; justify-content: center; align-items: center; font-size: 16px; border-radius: 50%; color: #fff; border: 2px solid #fff; z-index: 10; }
+#track-container { width: 100%; background: #2e7d32; border: 4px solid #5d4037; margin: 5px 0; position: relative; padding: 5px 0; overflow: hidden;}
+.lane { height: 38px; border-bottom: 1px dashed rgba(255,255,255,0.3); position: relative; }
+.horse { position: absolute; left: 0; display: flex; align-items: center; transition: left 0.1s linear; }
+.h-img { height: 28px; image-rendering: pixelated; }
+.h-name { font-size: 5px; background: #000; color: #fff; padding: 2px; margin-left: 2px; border: 1px solid #fff; }
+#finish-line { position: absolute; right: 20px; top: 0; bottom: 0; width: 5px; background: repeating-linear-gradient(0deg, #fff, #fff 5px, #000 5px, #000 10px); }
+.horse-bet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 5px 0; }
+.h-btn { background: #333; border: 2px solid #fff; color: #fff; font-family: 'Press Start 2P'; font-size: 6px; padding: 8px 2px; }
+.h-btn.selected { background: #ffeb3b; color: #000; border-color: #000; }
+#closest-table { background: radial-gradient(circle, #0a5c3e 0%, #06402b 100%); border: 5px solid #5d4037; width: 100%; border-radius: 20px; padding: 15px 10px; box-sizing: border-box; position: relative; }
+.closest-player-area { display: flex; justify-content: space-between; align-items: flex-end; height: 160px; position: relative; margin-bottom: 20px; }
+.closest-char { display: flex; flex-direction: column; align-items: center; position: relative; width: 110px; }
+.closest-char-img { height: 125px; image-rendering: pixelated; }
+.closest-num-display { position: absolute; width: 26px; height: 32px; background: #fff; color: #000; font-size: 12px; display: flex; justify-content: center; align-items: center; border: 2px solid #000; border-radius: 2px; font-family: 'Press Start 2P'; z-index: 5; }
+#bora-num-display { top: 36px; left: 65px; } 
+#memetan-num-display { top: 36px; right: 65px; }
+.closest-center-area { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 10; }
+.closest-num-center-display { width: 55px; height: 55px; background: #ffeb3b; color: #000; font-size: 24px; display: flex; justify-content: center; align-items: center; border: 5px solid #000; border-radius: 10px; font-family: 'Press Start 2P'; }
+#closest-message { font-size: 6px; color: #ffeb3b; text-align: center; margin-top: 55px; width: 130px; }
+.closest-char-name { font-size: 6px; background: #000; color: #fff; padding: 4px; border: 2px solid #fff; margin-top: 5px; width: 100%; text-align: center; }
+.closest-char-select { display: flex; justify-content: center; gap: 5px; margin: 10px 0; }
+.closest-select-btn { flex: 1; background: #333; border: 3px solid #666; color: #fff; padding: 8px; font-size: 6px; cursor: pointer; font-family: 'Press Start 2P'; }
+.closest-select-btn.selected { background: #ffeb3b; color: #000; border-color: #fff; }
+.num-rolling { color: #b71c1c; scale: 1.1; }
+.credits { font-size: 6px; margin-top: 20px; color: #666; }
